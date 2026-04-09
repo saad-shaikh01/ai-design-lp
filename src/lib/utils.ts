@@ -1,5 +1,6 @@
-type ClassValue = string | number | false | null | undefined;
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
-  return inputs.filter((value): value is string | number => Boolean(value)).join(" ");
+  return twMerge(clsx(inputs));
 }
